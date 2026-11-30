@@ -1,0 +1,22 @@
+* SPICE deck for cell MEK{lay} from library VLSI_ODEV
+* Created on Paz May 10, 2026 12:16:38
+* Last revised on Paz May 10, 2026 15:08:29
+* Written on Paz May 10, 2026 15:37:50 by Electric VLSI Design System, version 9.08
+* Layout tech: mocmos, foundry MOSIS
+* UC SPICE * , MIN_RESIST 4.0, MIN_CAPAC 0.1FF
+* Model cards described in this file:
+.include C5_models.txt
+
+* TOP LEVEL CELL: MEK{lay}
+Mnmos@0 OUT IN 0 0 NMOS L=0.4U W=2.16U AS=9.604P AD=3.964P PS=23.08U PD=13.88U
+Mpmos@0 OUT IN VDD VDD PMOS L=0.4U W=4.32U AS=9.604P AD=3.964P PS=23.08U PD=13.88U
+
+* Guc Kaynagi (VDD 5V)
+V1 VDD 0 5V
+
+* Giris Sinyali (Kare Dalga: 0-5V arasi, 10ns periyot)
+Vin IN 0 PULSE(0 5 0 0.1n 0.1n 5n 10n)
+
+* Analiz Suresi (20 nanosaniye boyunca calistir)
+.tran 20n
+.END

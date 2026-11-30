@@ -1,0 +1,40 @@
+* 17-STAGE RING OSCILLATOR
+* Model file: C5_models.txt (ON Semi C5 process, see README for the source link)
+.include C5_models.txt
+
+* Her satir: M<isim> Drain Gate Source Bulk Model W L
+* W_N=2.16u (270n * 8), W_P=4.32u (540n * 8) - C5 teknolojisi carpanlariyla
+
+X1 n17 n1 VDD 0 inv
+X2 n1 n2 VDD 0 inv
+X3 n2 n3 VDD 0 inv
+X4 n3 n4 VDD 0 inv
+X5 n4 n5 VDD 0 inv
+X6 n5 n6 VDD 0 inv
+X7 n6 n7 VDD 0 inv
+X8 n7 n8 VDD 0 inv
+X9 n8 n9 VDD 0 inv
+X10 n9 n10 VDD 0 inv
+X11 n10 n11 VDD 0 inv
+X12 n11 n12 VDD 0 inv
+X13 n12 n13 VDD 0 inv
+X14 n13 n14 VDD 0 inv
+X15 n14 n15 VDD 0 inv
+X16 n15 n16 VDD 0 inv
+X17 n16 n17 VDD 0 inv
+
+* --- EVIRICI TANIMI (SUBCIRCUIT) ---
+.subckt inv IN OUT VDD GND
+Mn OUT IN GND GND NMOS L=0.4U W=2.16U
+Mp OUT IN VDD VDD PMOS L=0.4U W=4.32U
+.ends
+
+* --- KAYNAKLAR ---
+V1 VDD 0 DC 5V
+
+* --- BASLANGIC TETIKLEMESI ---
+.ic V(n1)=0
+
+* --- ANALIZ (100 nanosaniye) ---
+.tran 0 100n 0 0.1n
+.END
