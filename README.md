@@ -8,6 +8,9 @@ A full-custom VLSI flow for a CMOS inverter and a 17-stage ring oscillator: sche
 electric/VLSI_ODEV.jelib               Electric library: inverter (schematic, icon, layout) and ring oscillator
 spice/inverter_layout_extracted.spi    Netlist extracted from the verified layout, with a transient test
 spice/ring_oscillator_17stage.cir      17-stage ring oscillator netlist
+ltspice/cmos_inverter.asc              LTspice schematic: CMOS inverter (50 nm models)
+ltspice/ring_oscillator_17stage.asc    LTspice schematic: 17-stage ring oscillator
+ltspice/tg_d_latch.asc                 LTspice schematic: transmission-gate D-latch (setup/hold, CLK-to-Q)
 ```
 
 ## Design summary
@@ -18,6 +21,6 @@ spice/ring_oscillator_17stage.cir      17-stage ring oscillator netlist
 - **Ring oscillator:** t<sub>pd</sub> = 1 / (2 · 17 · f<sub>osc</sub>) ≈ 23.8 ps per stage
 
 ## Running the SPICE decks
-The netlists use `.include C5_models.txt`. Download the C5 model file from [cmosedu.com](http://cmosedu.com/cmos1/cmosedu_models.txt) (R. J. Baker), place it next to the netlist, and open the netlist in LTspice.
+The netlists in `spice/` use `.include C5_models.txt`, and the schematics in `ltspice/` use `.include cmosedu_models.txt`. Download the model file from [cmosedu.com](http://cmosedu.com/cmos1/cmosedu_models.txt) (R. J. Baker), save it next to the file under the name that file expects, and open it in LTspice.
 
 *Course project: EED4520 Fundamentals of VLSI Design, Assignment 2 (Dokuz Eylül University).*
